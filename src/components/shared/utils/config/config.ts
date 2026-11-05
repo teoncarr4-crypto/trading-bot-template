@@ -16,10 +16,10 @@ export const STAGING_DOMAINS = {
     COM: brandConfig.platform.hostname.staging.com,
 } as const;
 
-// WebSocket server URLs
+// WebSocket server URLs (convert https:// to wss:// for WebSocket protocol)
 export const WS_SERVERS = {
-    STAGING: `${brandConfig.platform.derivws.url.staging}options/ws/public`,
-    PRODUCTION: `${brandConfig.platform.derivws.url.production}options/ws/public`,
+    STAGING: `${brandConfig.platform.derivws.url.staging}options/ws/public`.replace('https://', 'wss://'),
+    PRODUCTION: `${brandConfig.platform.derivws.url.production}options/ws/public`.replace('https://', 'wss://'),
 } as const;
 
 // =============================================================================
