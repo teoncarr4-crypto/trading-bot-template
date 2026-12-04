@@ -1,0 +1,60 @@
+.tapex-mainnav {
+    background: #0f172a;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.06);
+
+    &__scroll {
+        display: flex;
+        overflow-x: auto;
+        padding: 0 8px;
+        scrollbar-width: thin;
+
+        &::-webkit-scrollbar {
+            height: 5px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+    }
+
+    &__item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 12px 16px;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        background: none;
+        font-size: 14px;
+        color: #94a3b8;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.15s ease, border-color 0.15s ease;
+
+        &:hover:not(:disabled) {
+            color: #e2e8f0;
+        }
+
+        &:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        &--active {
+            color: #fff;
+            border-bottom-color: #22c55e;
+            font-weight: 600;
+        }
+    }
+
+    &__soon {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        padding: 1px 6px;
+        color: #94a3b8;
+    }
+}

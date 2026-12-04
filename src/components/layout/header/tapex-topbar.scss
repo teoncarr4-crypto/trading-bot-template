@@ -1,0 +1,94 @@
+.tapex-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    &__logo {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    &__spacer {
+        flex: 1;
+    }
+
+    &__reports {
+        background: none;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #cbd5e1;
+        border-radius: 6px;
+        height: 32px;
+        padding: 0 14px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color 0.15s ease, color 0.15s ease;
+
+        &:hover:not(:disabled) {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #fff;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    }
+
+    &__account {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__account-id {
+        color: #e2e8f0;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &__balance {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    &__logout,
+    &__connect {
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 6px;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    &__logout {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e2e8f0;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    }
+
+    &__connect {
+        background: #0aa116;
+        color: #fff;
+
+        &:hover:not(:disabled) {
+            background: #0c8f18;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+    }
+}

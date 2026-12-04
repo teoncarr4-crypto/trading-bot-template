@@ -1,73 +1,83 @@
 /**
- * TapEx central module configuration.
- *
- * Modeled on the DBTraders-style workspace shell: a persistent module bar;
- * each tab is a workspace. New modules plug in here.
+ * TapEx global module registry.
+ * Order and structure follow the DBTraders-style reference layout:
+ * utility row (logo, reports, account) + horizontal main nav row.
  */
 
 export interface ITapExModule {
     id: string;
     label: string;
     icon: string;
+    /** true = renders a real workspace; false = coming-soon placeholder */
     available: boolean;
+    /** external app route (e.g. existing DBot Bot Builder) */
+    external_path?: string;
     description?: string;
 }
 
 export const TAPEX_MODULES: ITapExModule[] = [
     {
-        id: 'digit-analyzer',
-        label: 'Digit Analyzer',
+        id: 'dashboard',
+        label: 'Dashboard',
         icon: 'activity',
+        available: false,
+        description: 'Account overview and trading summary',
+    },
+    {
+        id: 'bot-builder',
+        label: 'Bot Builder',
+        icon: 'bot',
         available: true,
-        description: 'Real-time last-digit statistics for Deriv volatility indices',
+        external_path: '/dbot',
+        description: 'Visual strategy builder (opens the original bot workspace)',
+    },
+    {
+        id: 'free-bots',
+        label: 'Free Bots',
+        icon: 'gift',
+        available: false,
+        description: 'Free pre-built trading bots',
+    },
+    {
+        id: 'pro-scanner',
+        label: 'Pro Scanner',
+        icon: 'scan-line',
+        available: false,
+        description: 'Market scanning tools',
+    },
+    {
+        id: 'strategy-pro',
+        label: 'Strategy Pro',
+        icon: 'target',
+        available: false,
+        description: 'Advanced strategy management',
     },
     {
         id: 'speedbot',
-        label: 'SpeedBot',
+        label: 'Speedbot',
         icon: 'zap',
         available: false,
         description: 'Fast automated trading bot',
     },
     {
-        id: 'bulk-trader',
-        label: 'Bulk Trader',
-        icon: 'layers',
+        id: 'ai-software',
+        label: 'AI Software',
+        icon: 'sparkles',
         available: false,
-        description: 'Place multiple trades simultaneously',
+        description: 'AI-assisted trading tools',
     },
     {
-        id: 'auto-digit-trader',
-        label: 'Automated Digit Trading',
+        id: 'auto-trader',
+        label: 'Auto Trader',
         icon: 'repeat',
         available: false,
-        description: 'Rule-based digit strategy execution',
+        description: 'Automated digit trading',
     },
     {
-        id: 'strategy-scanner',
-        label: 'Strategy Scanner',
-        icon: 'scan-line',
-        available: false,
-        description: 'Scan markets for strategy opportunities',
-    },
-    {
-        id: 'advanced-charts',
-        label: 'Advanced Charts',
+        id: 'analysis-tool',
+        label: 'Analysis Tool',
         icon: 'bar-chart-3',
-        available: false,
-        description: 'Full charting workspace',
-    },
-    {
-        id: 'ai-assistant',
-        label: 'AI Trading Assistant',
-        icon: 'bot',
-        available: false,
-        description: 'AI-guided trading insights',
-    },
-    {
-        id: 'risk-engine',
-        label: 'Risk Management',
-        icon: 'shield',
-        available: false,
-        description: 'Position sizing and loss limits',
+        available: true,
+        description: 'Real-time last-digit statistics for Deriv volatility indices',
     },
 ];
