@@ -54,16 +54,12 @@ const router = createBrowserRouter(
             }
         >
             {/* All child routes will be passed as children to Layout */}
-            <Route index element={<AppRoot />} />
-            <Route path='full' element={<AppRoot />} />
-            <Route
-                path='tapex'
-                element={
-                    <Suspense fallback={<ChunkLoader message={localize('Loading TapEx workspace...')} />}>
-                        <TapExWorkspace />
-                    </Suspense>
-                }
-            />
+            {/* TapEx is the default workspace: it renders immediately with no
+                Deriv initialization. DBot routes keep their own lifecycle. */}
+            <Route index element={<TapExWorkspace />} />
+            <Route path='tapex' element={<TapExWorkspace />} />
+            <Route path='full' element={<TapExWorkspace />} />
+            <Route path='dbot' element={<AppRoot />} />
         </Route>
     )
 );
