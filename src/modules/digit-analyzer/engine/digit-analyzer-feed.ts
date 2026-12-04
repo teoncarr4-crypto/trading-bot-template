@@ -80,6 +80,8 @@ export class DigitAnalyzerFeed {
 
     /**
      * Start subscribing to real ticks for a symbol on the shared socket.
+     * If the shared socket has not been initialized yet (e.g. user landed
+     * directly on /tapex), initialize it here — same singleton, same config.
      */
     async start(symbol: string): Promise<void> {
         if (this.current_symbol === symbol && this.state === 'connected') return;
@@ -87,7 +89,15 @@ export class DigitAnalyzerFeed {
         await this.stop();
 
         if (!api_base.api) {
-            this.callbacks.onError('Not connected to Deriv API. Please wait for the connection to establish.');
+            try {
+                await api_base.init();
+            } catch (e) {
+                console.warn('[DigitAnalyzer] api_base.init() failed:', e);
+            }
+        }
+
+        if (!api_base.api) {
+            this.callbacks.onError('Could not connect to the Deriv API. Please try again.');
             this.setState('error');
             return;
         }

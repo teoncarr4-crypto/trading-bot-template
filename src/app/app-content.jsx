@@ -27,6 +27,7 @@ import '../components/bot-notification/bot-notification.scss';
 const AppContent = observer(() => {
     const [is_api_initialized, setIsApiInitialized] = React.useState(false);
     const [is_loading, setIsLoading] = React.useState(true);
+    const [init_timed_out, setInitTimedOut] = React.useState(false);
 
     const store = useStore();
     const { app, transactions, common, client } = store;
@@ -65,6 +66,25 @@ const AppContent = observer(() => {
             common.setSocketOpened(false);
         }
     }, [common, connectionStatus]);
+
+    // Safety net: never hang on the init screen. If the socket has not opened
+    // within 15s, proceed anyway so the UI can show its own error states.
+    React.useEffect(() => {
+        if (is_api_initialized) return;
+        const timeout = setTimeout(() => {
+            setIsApiInitialized(true);
+            setInitTimedOut(true);
+        }, 15000);
+        return () => clearTimeout(timeout);
+    }, [is_api_initialized]);
+
+    // Safety net: if symbol loading exceeds 30s, show the retry screen
+    // instead of hanging on the loader forever.
+    React.useEffect(() => {
+        if (!is_loading || !is_api_initialized) return;
+        const timeout = setTimeout(() => setInitTimedOut(true), 30000);
+        return () => clearTimeout(timeout);
+    }, [is_loading, is_api_initialized]);
 
     const { current_language } = common;
     const html = document.documentElement;
@@ -123,9 +143,16 @@ const AppContent = observer(() => {
         const retrieveActiveSymbols = () => {
             const { active_symbols } = ApiHelpers.instance;
 
-            active_symbols.retrieveActiveSymbols(true).then(() => {
-                setIsLoading(false);
-            });
+            active_symbols
+                .retrieveActiveSymbols(true)
+                .then(() => {
+                    setIsLoading(false);
+                })
+                .catch(error => {
+                    console.error('Failed to retrieve active symbols:', error);
+                    setIsLoading(false);
+                    setInitTimedOut(true);
+                });
         };
 
         if (ApiHelpers?.instance?.active_symbols) {
@@ -161,6 +188,44 @@ const AppContent = observer(() => {
     }, [is_api_initialized, client.loginid]);
 
     if (common?.error) return null;
+
+    // Init failed or timed out: show a retry screen instead of hanging forever.
+    if (is_loading && init_timed_out) {
+        return (
+            <div
+                style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: '60vh',
+                    gap: '12px',
+                    padding: '24px',
+                    textAlign: 'center',
+                }}
+            >
+                <h2 style={{ margin: 0, fontSize: '20px' }}>Connection problem</h2>
+                <p style={{ margin: 0, color: '#5a626b', maxWidth: '420px' }}>
+                    We could not reach the trading server. Check your internet connection and try again.
+                </p>
+                <button
+                    onClick={() => window.location.reload()}
+                    style={{
+                        padding: '10px 24px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        background: '#0aa116',
+                        color: '#fff',
+                        fontSize: '14px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                    }}
+                >
+                    Retry
+                </button>
+            </div>
+        );
+    }
 
     return is_loading ? (
         <ChunkLoader message={localize('Initializing Deriv Bot account...')} />
