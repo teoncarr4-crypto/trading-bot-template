@@ -1,0 +1,102 @@
+/* TapEx workspace shell styles */
+
+.tapex-workspace {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+
+    &__nav {
+        border-bottom: 1px solid var(--border-subtle, #e3e6e9);
+        background: var(--surface-default, #fff);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    &__nav-scroll {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 8px 16px 0;
+        scrollbar-width: thin;
+
+        &::-webkit-scrollbar {
+            height: 6px;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: var(--border-normal, #d6dadd);
+            border-radius: 3px;
+        }
+    }
+
+    &__tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        border: none;
+        border-bottom: 2px solid transparent;
+        background: none;
+        font-size: 14px;
+        color: var(--text-secondary, #5a626b);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 0.15s ease, border-color 0.15s ease;
+
+        &:hover:not(:disabled) {
+            color: var(--text-primary, #1a2129);
+        }
+
+        &--active {
+            color: var(--text-primary, #1a2129);
+            border-bottom-color: #0aa116;
+            font-weight: 600;
+        }
+
+        &--soon {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__tab-label {
+        font-size: 14px;
+    }
+
+    &__soon-badge {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        background: var(--surface-pressed, #f2f4f5);
+        border-radius: 999px;
+        padding: 1px 6px;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 24px;
+        text-align: center;
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        p {
+            margin: 0 0 4px;
+            color: var(--text-secondary, #5a626b);
+        }
+    }
+
+    &__placeholder-note {
+        font-size: 13px;
+        opacity: 0.7;
+    }
+}

@@ -1,11 +1,11 @@
 {
-    "brand_name": "YourBrand",
+    "brand_name": "TapEx",
     "brand_domain": "yourbrand.com",
     "brand_hostname": {
         "staging": "staging.yourbrand.com/dashboard",
         "production": "yourbrand.com/dashboard"
     },
-    "domain_name": "YourBrand.com",
+    "domain_name": "TapEx.com",
     "colors": {
         "primary": "#3b82f6",
         "secondary": "#64748b",
@@ -58,14 +58,14 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "Trading Bot",
+        "name": "TapEx",
         "logo": {
             "type": "component",
             "component_name": "BrandLogo",
-            "alt_text": "Trading Bot",
+            "alt_text": "TapEx",
             "link_url": "/",
             "show_text": false,
-            "text": "Trading Bot"
+            "text": "TapEx"
         },
         "footer": {
             "enable_language_settings": false,
